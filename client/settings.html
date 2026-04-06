@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Energy Grid Orchestrator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Orchestrator</h2>
+        </div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="rooms.html">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        Rooms
+                    </a>
+                </li>
+                <li>
+                    <a href="sensors.html">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        Sensors
+                    </a>
+                </li>
+                <li>
+                    <a href="analytics.html">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.1 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+                        Analytics
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="settings.html">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </button>
+                <h1>System Settings</h1>
+            </div>
+            <div class="navbar-right">
+                <div class="user-profile">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    <span>Admin User</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="settings-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="general">General</button>
+                <button class="tab-btn" data-tab="sensors">Sensors</button>
+                <button class="tab-btn" data-tab="energy">Energy</button>
+                <button class="tab-btn" data-tab="notifications">Notifications</button>
+                <button class="tab-btn" data-tab="security">Security</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- General Settings -->
+                <div id="general" class="tab-pane active">
+                    <h2>General Settings</h2>
+                    <div class="settings-group">
+                        <h3>System Configuration</h3>
+                        <div class="setting-item">
+                            <label for="system-name">System Name</label>
+                            <input type="text" id="system-name" value="Energy Grid Orchestrator">
+                        </div>
+                        <div class="setting-item">
+                            <label for="timezone">Timezone</label>
+                            <select id="timezone">
+                                <option value="UTC">UTC</option>
+                                <option value="EST" selected>Eastern Time</option>
+                                <option value="PST">Pacific Time</option>
+                                <option value="GMT">GMT</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="language">Language</label>
+                            <select id="language">
+                                <option value="en" selected>English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Display Options</h3>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Dark Theme
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Show Animations
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Compact View
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor Settings -->
+                <div id="sensors" class="tab-pane">
+                    <h2>Sensor Configuration</h2>
+                    <div class="settings-group">
+                        <h3>Sensor Management</h3>
+                        <div class="setting-item">
+                            <label for="sensor-interval">Update Interval (seconds)</label>
+                            <input type="number" id="sensor-interval" value="30" min="5" max="300">
+                        </div>
+                        <div class="setting-item">
+                            <label for="alert-threshold">Alert Threshold (% deviation)</label>
+                            <input type="number" id="alert-threshold" value="10" min="1" max="50">
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Sensor Types</h3>
+                        <div class="sensor-type-grid">
+                            <div class="sensor-type-card">
+                                <h4>Temperature</h4>
+                                <div class="sensor-controls">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span>Enabled</span>
+                                </div>
+                                <button class="btn-configure">Configure</button>
+                            </div>
+
+                            <div class="sensor-type-card">
+                                <h4>Humidity</h4>
+                                <div class="sensor-controls">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span>Enabled</span>
+                                </div>
+                                <button class="btn-configure">Configure</button>
+                            </div>
+
+                            <div class="sensor-type-card">
+                                <h4>Motion</h4>
+                                <div class="sensor-controls">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span>Enabled</span>
+                                </div>
+                                <button class="btn-configure">Configure</button>
+                            </div>
+
+                            <div class="sensor-type-card">
+                                <h4>Power</h4>
+                                <div class="sensor-controls">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span>Enabled</span>
+                                </div>
+                                <button class="btn-configure">Configure</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Energy Settings -->
+                <div id="energy" class="tab-pane">
+                    <h2>Energy Management</h2>
+                    <div class="settings-group">
+                        <h3>Power Settings</h3>
+                        <div class="setting-item">
+                            <label for="peak-hours">Peak Hours (24h format)</label>
+                            <input type="text" id="peak-hours" value="08:00-18:00" placeholder="HH:MM-HH:MM">
+                        </div>
+                        <div class="setting-item">
+                            <label for="energy-budget">Daily Energy Budget (kWh)</label>
+                            <input type="number" id="energy-budget" value="5000" min="1000" max="50000">
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Optimization</h3>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Auto-optimize HVAC
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Smart lighting control
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Load balancing
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div id="notifications" class="tab-pane">
+                    <h2>Notification Preferences</h2>
+                    <div class="settings-group">
+                        <h3>Email Notifications</h3>
+                        <div class="setting-item">
+                            <label for="email-address">Email Address</label>
+                            <input type="email" id="email-address" value="admin@energygrid.com">
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                System alerts
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Sensor failures
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Daily reports
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Push Notifications</h3>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Critical alerts
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Maintenance reminders
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div id="security" class="tab-pane">
+                    <h2>Security Configuration</h2>
+                    <div class="settings-group">
+                        <h3>Authentication</h3>
+                        <div class="setting-item">
+                            <label for="session-timeout">Session Timeout (minutes)</label>
+                            <input type="number" id="session-timeout" value="60" min="15" max="480">
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Two-factor authentication
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Password complexity requirements
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Access Control</h3>
+                        <div class="setting-item">
+                            <label for="max-login-attempts">Max Login Attempts</label>
+                            <input type="number" id="max-login-attempts" value="5" min="3" max="10">
+                        </div>
+                        <div class="setting-item">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                IP whitelisting
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn-save">Save Settings</button>
+                        <button class="btn-reset">Reset to Defaults</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
